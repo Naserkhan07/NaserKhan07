@@ -1,0 +1,16 @@
+{
+ "goals": 1,
+ "saves": 0,
+ "scorers": {
+  "Naserkhan07": 1
+ },
+ "kicks": [
+  {
+   "issue": 1,
+   "user": "Naserkhan07",
+   "zone": "top-right",
+   "dive": "top-left",
+   "saved": false
+  }
+ ]
+}
