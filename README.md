@@ -62,11 +62,11 @@ I'm a computer science student who likes making software that sees, talks and ge
 <h2 id="latest"><img src="assets/headings/latest.svg" height="21" alt="Latest pushes"></h2>
 
 <!-- latest:start -->
-- **[Ultron](https://github.com/Naserkhan07/Ultron)** Click what is on screen, hear a short "hey", and speak all languages in one voi… <sub>24 Dec 2026</sub>
+- **[Ultron](https://github.com/Naserkhan07/Ultron)** Type a task to the floating Ultron with its pencil <sub>24 Dec 2026</sub>
+- **[Auto-Feeder](https://github.com/Naserkhan07/Auto-Feeder)** Initial commit <sub>24 Dec 2026</sub>
 - **[mygemini](https://github.com/Naserkhan07/mygemini)** Add tools, streaming and whole conversations; no built-in API key <sub>23 Dec 2026</sub>
 - **[mylmarena](https://github.com/Naserkhan07/mylmarena)** Exclude img2img models from arena-image and stop rotating on session 429 <sub>21 Dec 2026</sub>
 - **[NexHire](https://github.com/Naserkhan07/NexHire)** style: make theme switching instant and eliminate 1280px navbar clipping <sub>8 Dec 2026</sub>
-- **[Substack](https://github.com/Naserkhan07/Substack)** feat: support multiple per-platform cookie files and secrets <sub>21 Nov 2026</sub>
 <!-- latest:end -->
 
 <h2 id="hello"><img src="assets/headings/hello.svg" height="21" alt="Say hello"></h2>
