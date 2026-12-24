@@ -1,0 +1,32 @@
+name: Penalty shootout
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  kick:
+    if: startsWith(github.event.issue.title, 'penalty|')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      # The title and name come from strangers, so they are only ever passed as data.
+      - name: Take the kick
+        run: bash .github/publish.sh "Penalty by $ISSUE_USER" python3 arcade/penalty.py
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT_FILE: ${{ runner.temp }}/result.md
+          PYTHONDONTWRITEBYTECODE: "1"
+      - name: Tell them how it went
+        run: |
+          if [ -f "$RESULT_FILE" ]; then gh issue comment "$ISSUE_NUMBER" --body-file "$RESULT_FILE"; fi
+          gh issue close "$ISSUE_NUMBER"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT_FILE: ${{ runner.temp }}/result.md

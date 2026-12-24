@@ -1,0 +1,20 @@
+name: Stats
+on:
+  schedule:
+    - cron: "37 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["arcade/stats.py", "arcade/pixels.py"]
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash .github/publish.sh "Update the stats" python3 arcade/stats.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: "1"

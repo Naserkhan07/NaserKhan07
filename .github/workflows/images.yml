@@ -1,0 +1,25 @@
+name: Broken picture check
+on:
+  schedule:
+    - cron: "7 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Open an issue if a picture stopped loading
+        run: |
+          if python3 arcade/check_images.py > broken.txt; then echo "Every picture loads."; exit 0; fi
+          cat broken.txt
+          [ -s broken.txt ] || exit 1
+          title="Some README pictures stopped loading"
+          open=$(gh issue list --state open --limit 100 --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -n "$open" ]; then gh issue edit "$open" --body-file broken.txt; else gh issue create --title "$title" --body-file broken.txt; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

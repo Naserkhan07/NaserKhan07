@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Commit Snake</title>
+<meta name="description" content="Snake on Naser Khan's GitHub contribution graph. Eat a year of commits.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%236EE7C8'/%3E%3Cpath fill='%232B1033' d='M4 4h3v3H4zM9 4h3v3H9z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#2B1033;--panel:#1F0A26;--ink:#FFF1F7;--mute:#D3B0D0;--rose:#EF93C4;--mint:#6EE7C8;--gold:#FFB56B}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 "Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:16px max(16px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom));overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+h1{margin:0;line-height:0}
+dl{display:flex;gap:22px;margin:0 0 0 auto}
+dl div{display:flex;gap:7px;align-items:baseline}
+dt{color:var(--mute)}dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+main{position:relative;display:grid;place-items:center;min-height:0}
+#board{display:block;border-radius:10px;touch-action:none}
+#panel{position:absolute;max-width:min(400px,100%);padding:22px 26px;border-radius:12px;background:var(--panel);text-align:center;border:3px solid var(--rose)}
+#panel[hidden]{display:none}
+#panel p{margin:14px 0 18px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:8px}
+#go{background:var(--mint);color:#12322A;font-weight:700;padding:11px 24px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--mute);min-height:28px}
+footer a{color:var(--rose)}
+#ate{color:var(--gold);font-weight:700}
+#pad{display:none}
+@media (pointer:coarse),(max-width:640px){
+ dl{margin:0;width:100%;justify-content:space-between}
+ #pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+ #pad button{background:#43204D;padding:12px 0;font-size:22px;line-height:1}
+ #pad button:active{background:var(--rose)}
+ footer{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1><canvas id="title" role="img" aria-label="Commit Snake"></canvas></h1>
+  <dl>
+    <div><dt>Score</dt><dd id="score">0</dd></div>
+    <div><dt>Days left</dt><dd id="left">0</dd></div>
+    <div><dt>Level</dt><dd id="level">1</dd></div>
+    <div><dt>Best</dt><dd id="best">0</dd></div>
+  </dl>
+</header>
+<main>
+  <canvas id="board" role="img" aria-label="Snake board made from a year of GitHub contributions"></canvas>
+  <div id="panel" role="dialog" aria-labelledby="message"><canvas id="big" aria-hidden="true"></canvas><p id="message">Loading a year of commits…</p><button id="go" hidden>Play</button></div>
+</main>
+<footer>
+  <div id="pad"><button data-d="left" aria-label="Left">◀</button><button data-d="up" aria-label="Up">▲</button><button data-d="down" aria-label="Down">▼</button><button data-d="right" aria-label="Right">▶</button></div>
+  <span id="ate" aria-live="polite"></span>
+  <a href="https://github.com/Naserkhan07">Naser on GitHub</a>
+</footer>
+<script src="font.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const LEVELS=['#43204D','#8A3A6E','#C24F8C','#EF93C4','#FFD9EB'],LIVE='https://raw.githubusercontent.com/Naserkhan07/NaserKhan07/main/game/contributions.json';
+const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+const KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
+const store={get(){try{return +localStorage.getItem('commit-snake-best')||0}catch{return 0}},set(v){try{localStorage.setItem('commit-snake-best',v)}catch{}}};
+const board=$('board'),ctx=board.getContext('2d');
+let days=[],cols=27,rows=14,cell=20,food=new Map(),rocks=new Set(),snake=[],dir=[1,0],turns=[],grow=0,score=0,level=1,best=store.get(),state='ready',last=0,crash=null;
+const key=(x,y)=>x+','+y;
+
+function pixelText(canvas,s,size,colour){
+  const g=[...s.toUpperCase()].map(c=>FONT[c]||FONT['?']),w=g.reduce((n,r)=>n+r[0].length+1,-1),k=devicePixelRatio||1;
+  canvas.width=w*size*k;canvas.height=7*size*k;canvas.style.width=w*size+'px';canvas.style.maxWidth='100%';
+  const c=canvas.getContext('2d');c.scale(k,k);c.fillStyle=colour;let x=0;
+  for(const r of g){r.forEach((row,j)=>[...row].forEach((p,i)=>{if(p==='#')c.fillRect((x+i)*size,j*size,size,size)}));x+=r[0].length+1}
+}
+// The calendar is 53 weeks wide and 7 days tall, too thin to play on, so it is folded into stacked bands.
+function fold(){
+  const box=board.parentElement.getBoundingClientRect(),weeks=Math.max(...days.map(d=>d.week))+1,bands=box.width>box.height*1.1?2:4;
+  cols=Math.ceil(weeks/bands);rows=bands*7;size();
+}
+function size(){
+  const box=board.parentElement.getBoundingClientRect(),k=devicePixelRatio||1;
+  cell=Math.max(8,Math.floor(Math.min(box.width/cols,box.height/rows)));
+  board.style.width=cols*cell+'px';board.style.height=rows*cell+'px';board.width=cols*cell*k;board.height=rows*cell*k;ctx.setTransform(k,0,0,k,0,0);draw();
+}
+function layFood(){
+  food=new Map();
+  for(const d of days)if(d.count)food.set(key(d.week%cols,Math.floor(d.week/cols)*7+d.day),d);
+  rocks=new Set();
+  const free=[];
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(!food.has(key(x,y))&&!snake.some(s=>Math.abs(s[0]-x)<7&&Math.abs(s[1]-y)<2))free.push([x,y]);
+  const near=(x,y)=>[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]].some(([a,b])=>{const q=key((x+a+cols)%cols,(y+b+rows)%rows);return rocks.has(q)||food.has(q)});
+  // Rocks never touch food or each other, so every day stays reachable.
+  for(let n=(level-1)*5;n>0&&free.length;){const[[x,y]]=free.splice(Math.floor(Math.random()*free.length),1);if(!near(x,y)){rocks.add(key(x,y));n--}}
+}
+function begin(fresh){
+  if(fresh){score=0;level=1;fold()}
+  const y=[3,6,1,5,2,4,0].find(r=>!days.some(d=>d.count&&d.week<8&&d.day===r))??3;
+  snake=[[3,y],[2,y],[1,y],[0,y]];dir=[1,0];turns=[];grow=0;crash=null;layFood();$('ate').textContent='';
+  state='playing';$('panel').hidden=true;last=performance.now();hud();draw();
+}
+function hud(){$('score').textContent=score;$('left').textContent=food.size;$('level').textContent=level;$('best').textContent=best}
+function show(title,colour,message,button){pixelText($('big'),title,5,colour);$('message').textContent=message;$('go').textContent=button;$('go').hidden=false;$('panel').hidden=false;$('go').focus({preventScroll:true})}
+function steer(name){
+  if(state!=='playing')return;
+  const d=DIRS[name],from=turns.at(-1)||dir;
+  if(turns.length<3&&(d[0]!==-from[0]||d[1]!==-from[1])&&(d[0]!==from[0]||d[1]!==from[1]))turns.push(d);
+}
+function step(){
+  dir=turns.shift()||dir;
+  const head=[(snake[0][0]+dir[0]+cols)%cols,(snake[0][1]+dir[1]+rows)%rows],at=key(...head);
+  const body=grow?snake:snake.slice(0,-1);
+  if(rocks.has(at)||body.some(s=>key(...s)===at)){
+    crash=snake[0];state='over';if(score>best){best=score;store.set(best)}hud();draw();
+    show('GAME OVER','#FFB56B',`You scored ${score} and reached level ${level}.`,'Play again');return;
+  }
+  snake.unshift(head);grow?grow--:snake.pop();
+  const d=food.get(at);
+  if(d){
+    food.delete(at);score+=d.count;grow++;
+    const when=new Date(d.date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+    $('ate').textContent=`${when}: +${d.count}`;hud();
+    if(!food.size){state='clear';if(score>best){best=score;store.set(best)}hud();draw();
+      level++;show('YEAR CLEARED','#6EE7C8',`Every active day eaten. Level ${level} is faster, with rocks.`,`Start level ${level}`);return}
+  }
+  draw();
+}
+function draw(){
+  if(!days.length)return;
+  const g=Math.max(1,cell*.1),r=cell*.2,sq=(x,y,c,i=0)=>{ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x*cell+g+i,y*cell+g+i,cell-2*g-2*i,cell-2*g-2*i,r);ctx.fill()};
+  ctx.clearRect(0,0,cols*cell,rows*cell);
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const k=key(x,y),d=food.get(k);if(rocks.has(k)){sq(x,y,'#A98FB0');sq(x,y,'#7C6285',cell*.16)}else sq(x,y,LEVELS[d?d.level:0])}
+  for(let i=snake.length-1;i>=0;i--)sq(...snake[i],i?'#6EE7C8':'#C9FFEF',i?Math.min(cell*.14,i*.25):0);
+  if(snake.length){const[x,y]=snake[0],e=cell*.17,cx=(x+.5+dir[0]*.12)*cell,cy=(y+.5+dir[1]*.12)*cell,px=dir[1]*cell*.2,py=dir[0]*cell*.2;
+    ctx.fillStyle=crash?'#D4387F':'#2B1033';for(const s of[1,-1])ctx.fillRect(cx+px*s-e/2,cy+py*s-e/2,e,e)}
+}
+function frame(now){
+  const wait=Math.max(62,135-(level-1)*14);
+  if(state==='playing'&&now-last>=wait){last=now-last>wait*3?now:last+wait;step()}
+  requestAnimationFrame(frame);
+}
+function pause(){if(state==='playing'){state='paused';show('PAUSED','#EF93C4','Your snake is waiting.','Keep going')}}
+function press(){
+  if(state==='paused'){state='playing';$('panel').hidden=true;last=performance.now()}
+  else if(state==='clear')begin(false);else if(state!=='playing')begin(true);
+}
+$('go').addEventListener('click',press);
+addEventListener('keydown',e=>{
+  const d=KEYS[e.key]||KEYS[e.key.toLowerCase()];
+  if(d&&!e.ctrlKey&&!e.metaKey){e.preventDefault();steer(d)}
+  else if(e.key==='p'||e.key==='P'||e.key==='Escape')state==='paused'?press():pause();
+  else if(e.key===' '&&state==='playing'){e.preventDefault();pause()}
+});
+$('pad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();steer(b.dataset.d)}});
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0)steer(b.dataset.d)});
+let touch=null;
+board.addEventListener('pointerdown',e=>{touch=[e.clientX,e.clientY]});
+board.addEventListener('pointermove',e=>{
+  if(!touch)return;const dx=e.clientX-touch[0],dy=e.clientY-touch[1];
+  if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+  steer(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));touch=[e.clientX,e.clientY];
+});
+addEventListener('pointerup',()=>touch=null);
+addEventListener('blur',pause);
+addEventListener('resize',()=>{if(days.length)state==='ready'?(fold(),layFood(),draw()):size()});
+async function load(){
+  for(const url of[LIVE,'contributions.json'])try{const r=await fetch(url,{cache:'no-cache'});if(r.ok)return await r.json()}catch{}
+}
+(async()=>{
+  pixelText($('title'),'COMMIT SNAKE',3,'#EF93C4');pixelText($('big'),'READY?',5,'#6EE7C8');$('best').textContent=best;
+  const cal=await load();
+  if(!cal){$('message').textContent="The commits didn't load. Check your connection and reload the page.";return}
+  days=cal.days;fold();layFood();hud();draw();
+  const touchy=matchMedia('(pointer:coarse)').matches;
+  show('READY?','#6EE7C8',`Eat ${food.size} days of real commits, worth ${cal.total} points. ${touchy?'Swipe or use the buttons to steer.':'Steer with the arrow keys or WASD. Space pauses.'} The edges wrap around.`,'Play');
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

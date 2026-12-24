@@ -1,186 +1,99 @@
+<img src="assets/hero.svg" width="100%" alt="Naser Khan. I build AI assistants that run on your own PC, and bots that make videos.">
+
 <p align="center">
-  <img src="https://img.sanishtech.com/u/5f7133181192342ecbe5abd561392204.png" alt="header-light" width="1660" height="380" loading="lazy" style="max-width:100%;height:auto;">
+<a href="https://naserkhan07.github.io/NaserKhan07/"><b>Play snake</b></a> &nbsp;&nbsp;
+<a href="#penalty"><b>Take a penalty</b></a> &nbsp;&nbsp;
+<a href="#projects"><b>Projects</b></a> &nbsp;&nbsp;
+<a href="#hello"><b>Say hello</b></a>
 </p>
 
-<h1 align="center">
-  Hey there, I'm <span style="color:#EF93C4;">Naser Khan</span> 👋
-</h1>
+<h2 id="snake"><img src="assets/headings/snake.svg" height="21" alt="Snake, fed by my commits"></h2>
+
+<a href="https://naserkhan07.github.io/NaserKhan07/"><img src="assets/snake.svg" width="100%" alt="A snake eating its way through my GitHub contribution graph"></a>
+
+Every pink square is a day I committed. A script replays this game on my real graph every night, so the snake only eats when I code.
+
+**[Play it yourself in the browser](https://naserkhan07.github.io/NaserKhan07/)**, on the same board, and see if you can clear my whole year.
+
+<h2 id="penalty"><img src="assets/headings/penalty.svg" height="21" alt="Take a penalty"></h2>
+
+Click where you want to shoot, then press **Create** on the page that opens. The keeper dives, and the scoreboard updates in about half a minute.
+
+<p align="center"><a href="https://github.com/Naserkhan07/NaserKhan07/issues/new?title=penalty%7Ctop-left&body=Press%20the%20green%20Create%20button%20to%20shoot.%20The%20result%20shows%20up%20here%20in%20about%20half%20a%20minute."><img src="assets/goal/top-left.svg" width="33%" align="top" alt="Shoot top left"></a><a href="https://github.com/Naserkhan07/NaserKhan07/issues/new?title=penalty%7Ctop-middle&body=Press%20the%20green%20Create%20button%20to%20shoot.%20The%20result%20shows%20up%20here%20in%20about%20half%20a%20minute."><img src="assets/goal/top-middle.svg" width="33%" align="top" alt="Shoot top middle"></a><a href="https://github.com/Naserkhan07/NaserKhan07/issues/new?title=penalty%7Ctop-right&body=Press%20the%20green%20Create%20button%20to%20shoot.%20The%20result%20shows%20up%20here%20in%20about%20half%20a%20minute."><img src="assets/goal/top-right.svg" width="33%" align="top" alt="Shoot top right"></a><br><a href="https://github.com/Naserkhan07/NaserKhan07/issues/new?title=penalty%7Cbottom-left&body=Press%20the%20green%20Create%20button%20to%20shoot.%20The%20result%20shows%20up%20here%20in%20about%20half%20a%20minute."><img src="assets/goal/bottom-left.svg" width="33%" align="top" alt="Shoot bottom left"></a><a href="https://github.com/Naserkhan07/NaserKhan07/issues/new?title=penalty%7Cbottom-middle&body=Press%20the%20green%20Create%20button%20to%20shoot.%20The%20result%20shows%20up%20here%20in%20about%20half%20a%20minute."><img src="assets/goal/bottom-middle.svg" width="33%" align="top" alt="Shoot bottom middle"></a><a href="https://github.com/Naserkhan07/NaserKhan07/issues/new?title=penalty%7Cbottom-right&body=Press%20the%20green%20Create%20button%20to%20shoot.%20The%20result%20shows%20up%20here%20in%20about%20half%20a%20minute."><img src="assets/goal/bottom-right.svg" width="33%" align="top" alt="Shoot bottom right"></a></p>
+
+<img src="assets/scoreboard.svg" width="100%" alt="Scoreboard with a replay of the last kick, the score and the top scorers">
+
+<h2 id="projects"><img src="assets/headings/projects.svg" height="21" alt="Things I've built"></h2>
 
 <p align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=400&size=28&duration=3500&pause=1000&color=F8BBD0&font=Josefin+Sans&center=true&vCenter=true&width=650&lines=Computer+Science+Student;AI+Builder;Python+Developer;Creative+Developer;Open+Source+Enthusiast;Problem+Solver"/>
+<a href="https://github.com/Naserkhan07/Ultron"><img src="assets/projects/ultron.svg" width="49%" alt="Ultron: a personal assistant that lives on your PC"></a>
+<a href="https://github.com/Naserkhan07/money-printer"><img src="assets/projects/money-printer.svg" width="49%" alt="Money Printer: finds highlights, adds captions and posts them as Shorts and Reels"></a>
+<a href="https://github.com/Naserkhan07/AI-assistant"><img src="assets/projects/nixi.svg" width="49%" alt="Nixi: a small desktop assistant with eyes, a voice and a view of your screen"></a>
+<a href="https://github.com/Naserkhan07/NexHire"><img src="assets/projects/nexhire.svg" width="49%" alt="NexHire: hunts jobs across portals and tunes your resume for each one"></a>
+<a href="https://github.com/Naserkhan07/Substack"><img src="assets/projects/media-engine.svg" width="49%" alt="Media Engine: researches, writes and lays out my Substack using only GitHub Actions"></a>
+<img src="assets/projects/story-bot.svg" width="49%" alt="Story Bot: turns Islamic moral stories into short videos, still in the workshop">
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/github/followers/naserkhan07?style=for-the-badge&logo=github&label=Followers&color=EF93C4" />
-  <img src="https://img.shields.io/github/stars/naserkhan07?style=for-the-badge&logo=github&label=Stars&color=EF93C4" />
-  <img src="https://komarev.com/ghpvc/?username=naserkhan07&style=for-the-badge&color=EF93C4"/>
-</p>
+<h2 id="about"><img src="assets/headings/about.svg" height="21" alt="Player one"></h2>
 
-<h2 align="center">👨‍💻 About Me</h2>
+I'm a computer science student who likes making software that sees, talks and gets things done.
 
-<table align="center">
-<tr>
+- 🤖 **Building:** AI assistants, automation and open-source model experiments
+- 🌱 **Learning:** Polarion ALM, machine learning, LLMs, speech and computer vision
+- 🎨 **Away from the keyboard:** drawing, art and football
+- 🎯 **Goal:** turn ideas into products people actually use
 
-<td width="65%" valign="top">
+<h2 id="year"><img src="assets/headings/year.svg" height="21" alt="My year in commits"></h2>
 
-* 💻 Computer Science student passionate about coding and building software.
-* 🤖 Building AI-powered projects and experimenting with open-source AI models.
-* 🎬 Working on an Islamic AI Video Bot for automated moral-story video generation.
-* 🚀 Working with AI, Python, web development, automation, and developer tools.
-* 🌱 Currently learning **Polarion ALM**, AI/ML, and advanced software development.
-* 🎨 Passionate about drawing, art, football, coding, and creative technology.
-* 🧠 Interested in building intelligent systems that can understand, create, and automate.
-* 🎯 Goal: Build useful products and turn ideas into real-world software.
-* ✨ Always exploring the next thing worth building.
+<img src="assets/skyline.svg" width="100%" alt="My contributions over the last year drawn as a city, with taller buildings on busier days">
 
-</td>
+<img src="assets/stats.svg" width="100%" alt="Active days, longest streak, best day, public projects and the languages I use most">
 
-<td width="35%" align="center" valign="middle">
-
-<img src="https://img.sanishtech.com/u/abbb630f3d5acc23df1324c4c32a1612.png" alt="social-media-light" width="1280" height="640" loading="lazy" style="max-width:100%;height:auto;">
-
-</td>
-
-</tr>
-</table>
-
-
-<h2 align="center">💻 Tech Stack</h2>
+<h2 id="tools"><img src="assets/headings/tools.svg" height="21" alt="Inventory"></h2>
 
 <p align="center">
-<img src="https://skillicons.dev/icons?i=python,c,cpp,cs,java,ruby,rust,html,css,js,ts,react,nodejs,php,mysql,postgres,mongodb,sqlite,git,github,docker,linux,vscode,figma&perline=12"/>
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pytorch/pytorch-original.svg" width="45" height="45" alt="PyTorch"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pandas/pandas-original.svg" width="45" height="45" alt="Pandas"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg" width="45" height="45" alt="Android"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/oracle/oracle-original.svg" width="45" height="45" alt="Oracle"/>
-</p>
-
-<h2 align="center">🤖 AI & Machine Learning</h2>
-
-<p align="center">
-
-<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
-<img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white"/>
-<img src="https://img.shields.io/badge/Qwen-000000?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Groq-F55036?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Whisper-412991?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/AI%2FML-Builder-8A2BE2?style=for-the-badge"/>
-
-</p>
-
-<h2 align="center">🛠️ Tools & Technologies</h2>
-
-<p align="center">
-
-<img src="https://img.shields.io/badge/Polarion-ALM-0078D4?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/FFmpeg-000000?style=for-the-badge&logo=ffmpeg"/>
-<img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"/>
-<img src="https://img.shields.io/badge/Unreal%20Engine-000000?style=for-the-badge&logo=unrealengine&logoColor=white"/>
-<img src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white"/>
-<img src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white"/>
-<img src="https://img.shields.io/badge/Bash-121011?style=for-the-badge&logo=gnubash&logoColor=white"/>
-
-</p>
-
-<h2 align="center">📚 Currently Learning</h2>
-
-<p align="center">
-
-🔹 Polarion ALM
-🔹 Artificial Intelligence & Machine Learning
-🔹 LLMs & Generative AI
-🔹 Speech-to-Text & Text-to-Speech
-🔹 Computer Vision
-🔹 Advanced Python
-🔹 Software Development
-🔹 Automation & AI Pipelines
-
-</p>
-
-<h2 align="center">📈 GitHub Analytics</h2>
-
-<p align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=naserkhan07&show_icons=true&locale=en&theme=transparent&hide_border=true&title_color=EF93C4&icon_color=F8BBD0&text_color=FFFFFF"/>
-
+<img src="https://skillicons.dev/icons?i=python,rust,ts,js,react,nodejs,html,css,c,cpp,cs,java,ruby,php,mysql,postgres,mongodb,sqlite,docker,linux,git,github,vscode,figma&perline=12" alt="Python, Rust, TypeScript, JavaScript, React, Node.js, HTML, CSS, C, C++, C#, Java, Ruby, PHP, MySQL, PostgreSQL, MongoDB, SQLite, Docker, Linux, Git, GitHub, VS Code and Figma">
 </p>
 
 <p align="center">
-
-<img src="https://github-readme-stats.vercel.app/api/top-langs?username=naserkhan07&show_icons=true&locale=en&layout=compact&theme=transparent&hide_border=true&title_color=EF93C4&text_color=FFFFFF"/>
-
+<img src="https://img.shields.io/badge/PyTorch-8A3A6E?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"> <img src="https://img.shields.io/badge/Pandas-8A3A6E?style=flat-square&logo=pandas&logoColor=white" alt="Pandas"> <img src="https://img.shields.io/badge/Whisper-8A3A6E?style=flat-square" alt="Whisper"> <img src="https://img.shields.io/badge/Groq-8A3A6E?style=flat-square" alt="Groq"> <img src="https://img.shields.io/badge/Qwen-8A3A6E?style=flat-square" alt="Qwen"> <img src="https://img.shields.io/badge/FFmpeg-8A3A6E?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg"> <img src="https://img.shields.io/badge/Streamlit-8A3A6E?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit"> <img src="https://img.shields.io/badge/Tailwind%20CSS-8A3A6E?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"> <img src="https://img.shields.io/badge/Unreal%20Engine-8A3A6E?style=flat-square&logo=unrealengine&logoColor=white" alt="Unreal Engine"> <img src="https://img.shields.io/badge/Android-8A3A6E?style=flat-square&logo=android&logoColor=white" alt="Android"> <img src="https://img.shields.io/badge/Oracle-8A3A6E?style=flat-square" alt="Oracle"> <img src="https://img.shields.io/badge/Bash-8A3A6E?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"> <img src="https://img.shields.io/badge/npm-8A3A6E?style=flat-square&logo=npm&logoColor=white" alt="npm"> <img src="https://img.shields.io/badge/Polarion%20ALM-8A3A6E?style=flat-square" alt="Polarion ALM">
 </p>
 
-<p align="center">
+<h2 id="latest"><img src="assets/headings/latest.svg" height="21" alt="Latest pushes"></h2>
 
-<img src="https://streak-stats.demolab.com?user=naserkhan07&hide_border=true&background=0D1117&ring=EF93C4&fire=EF93C4&currStreakLabel=F8BBD0&sideLabels=F8BBD0&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=AAAAAA"/>
+<!-- latest:start -->
+- **[Ultron](https://github.com/Naserkhan07/Ultron)** Click what is on screen, hear a short "hey", and speak all languages in one voi… <sub>24 Dec 2026</sub>
+- **[mygemini](https://github.com/Naserkhan07/mygemini)** Add tools, streaming and whole conversations; no built-in API key <sub>23 Dec 2026</sub>
+- **[mylmarena](https://github.com/Naserkhan07/mylmarena)** Exclude img2img models from arena-image and stop rotating on session 429 <sub>21 Dec 2026</sub>
+- **[NexHire](https://github.com/Naserkhan07/NexHire)** style: make theme switching instant and eliminate 1280px navbar clipping <sub>8 Dec 2026</sub>
+- **[Substack](https://github.com/Naserkhan07/Substack)** feat: support multiple per-platform cookie files and secrets <sub>21 Nov 2026</sub>
+<!-- latest:end -->
 
+<h2 id="hello"><img src="assets/headings/hello.svg" height="21" alt="Say hello"></h2>
+
+<p>
+<a href="https://instagram.com/wzz.unfiltered"><img src="https://img.shields.io/badge/Instagram-C24F8C?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
+<a href="mailto:soulexter7@gmail.com"><img src="https://img.shields.io/badge/Email-C24F8C?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+<a href="https://naserkhan.substack.com"><img src="https://img.shields.io/badge/Substack-C24F8C?style=for-the-badge&logo=substack&logoColor=white" alt="Substack"></a>
+<img src="https://komarev.com/ghpvc/?username=naserkhan07&style=for-the-badge&color=8A3A6E&label=Visitors" alt="Visitor count">
 </p>
 
-<p align="center">
+> Learn it. Build it. Break it. Fix it. Build something better.
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=naserkhan07&bg_color=0D1117&color=F8BBD0&line=EF93C4&point=FF69B4&area=true&area_color=F8BBD0&hide_border=true"/>
+<details>
+<summary><b>How this page runs itself</b></summary>
 
-</p>
+<br>
 
-<h2 align="center">🏆 GitHub Profile</h2>
+Six workflows keep it alive. The drawings come from plain Python in [`arcade/`](arcade), with nothing to install.
 
-<p align="center">
+| Workflow | Runs | What it does |
+|---|---|---|
+| [Snake and skyline](https://github.com/Naserkhan07/NaserKhan07/actions/workflows/snake.yml) | Every day | Plays a new game on my contribution graph and rebuilds the city |
+| [Stats](https://github.com/Naserkhan07/NaserKhan07/actions/workflows/stats.yml) | Every day | Counts active days, streaks and languages |
+| [Latest pushes](https://github.com/Naserkhan07/NaserKhan07/actions/workflows/latest.yml) | Every 6 hours | Rewrites the list of what I pushed last |
+| [Penalty shootout](https://github.com/Naserkhan07/NaserKhan07/actions/workflows/penalty.yml) | When someone shoots | Takes the kick, replies with the result and redraws the scoreboard |
+| [Playable snake](https://github.com/Naserkhan07/NaserKhan07/actions/workflows/pages.yml) | When the game changes | Publishes the browser version |
+| [Broken picture check](https://github.com/Naserkhan07/NaserKhan07/actions/workflows/images.yml) | Every Monday | Opens an issue if any picture on this page stops loading |
 
-<a href="https://github.com/ryo-ma/github-profile-trophy">
-<img src="https://github-profile-trophy.vercel.app/?username=naserkhan07&theme=flat&no-frame=true&margin-w=10"/>
-</a>
-
-<h2 align="center"> 🐍 Contribution Graph </h2>
-
-<p align="center">
-  <img src="https://github.com/Houria-hs/Houria-hs/blob/output/github-contribution-grid-snake.svg" alt="Snake animation">
-</p>
-
-<!--
-To enable the snake animation:
-
-1. Create a GitHub Action in this repository.
-2. Use Platane/snk to generate the SVG every day.
-3. Commit the generated file into:
-   output/github-contribution-grid-snake.svg
--->
-
-<h2 align="center">🌐 Let's Connect</h2>
-
-<p align="center">
-
-<a href="https://instagram.com/wzz.unfiltered">
-<img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white"/>
-</a>
-
-<a href="mailto:soulexter7@gmail.com">
-<img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/>
-</a>
-
-<a href="https://github.com/naserkhan07">
-<img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white"/>
-</a>
-
-</p>
-
-<h2 align="center">💭 Developer Mindset</h2>
-
-<p align="center">
-
-<i>
-"Learn it. Build it. Break it. Fix it. Build something better."
-</i>
-
-</p>
-
-<p align="center">
-See you in the next commit 🚀
-</p>
-
-<p align="center">
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:FFB6C1,50:EF93C4,100:D16BA5&height=140&section=footer"/>
-</p>
+</details>
