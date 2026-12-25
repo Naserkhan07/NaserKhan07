@@ -62,7 +62,7 @@ I'm a computer science student who likes making software that sees, talks and ge
 <h2 id="latest"><img src="assets/headings/latest.svg" height="21" alt="Latest pushes"></h2>
 
 <!-- latest:start -->
-- **[Ultron](https://github.com/Naserkhan07/Ultron)** Type a task to the floating Ultron with its pencil <sub>24 Dec 2026</sub>
+- **[Ultron](https://github.com/Naserkhan07/Ultron)** Make the picture of the characters half as big, for slow connections <sub>25 Dec 2026</sub>
 - **[Auto-Feeder](https://github.com/Naserkhan07/Auto-Feeder)** Initial commit <sub>24 Dec 2026</sub>
 - **[mygemini](https://github.com/Naserkhan07/mygemini)** Add tools, streaming and whole conversations; no built-in API key <sub>23 Dec 2026</sub>
 - **[mylmarena](https://github.com/Naserkhan07/mylmarena)** Exclude img2img models from arena-image and stop rotating on session 429 <sub>21 Dec 2026</sub>
