@@ -62,8 +62,8 @@ I'm a computer science student who likes making software that sees, talks and ge
 <h2 id="latest"><img src="assets/headings/latest.svg" height="21" alt="Latest pushes"></h2>
 
 <!-- latest:start -->
-- **[claude-of-duty](https://github.com/Naserkhan07/claude-of-duty)** Merge initial commit from Naserkhan07/claude-of-duty <sub>27 Dec 2026</sub>
-- **[money-printer](https://github.com/Naserkhan07/money-printer)** Leave room under YouTube's upload limit for the next day <sub>27 Dec 2026</sub>
+- **[money-printer](https://github.com/Naserkhan07/money-printer)** Remove the Discovery channel, and post nothing more from removed channels <sub>28 Dec 2026</sub>
+- **[claude-of-duty](https://github.com/Naserkhan07/claude-of-duty)** Rebuild the README with pictures and a gameplay clip from the game <sub>28 Dec 2026</sub>
 - **[Ultron](https://github.com/Naserkhan07/Ultron)** Make the picture of the characters half as big, for slow connections <sub>25 Dec 2026</sub>
 - **[Auto-Feeder](https://github.com/Naserkhan07/Auto-Feeder)** Initial commit <sub>24 Dec 2026</sub>
 - **[mygemini](https://github.com/Naserkhan07/mygemini)** Add tools, streaming and whole conversations; no built-in API key <sub>23 Dec 2026</sub>
